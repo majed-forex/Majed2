@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAJED FOREX | النخبة الإمبراطورية</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root { --gold: #ffd700; --dark-gold: #b8860b; --black: #050505; --card: #0f0f0f; --green: #00ff88; --red: #ff4444; --text: #e0e0e0; }
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+        body { margin: 0; background: var(--black); color: var(--text); font-family: 'Cairo', sans-serif; overflow-x: hidden; }
+        
+        .container { width: 95%; max-width: 500px; margin: 40px auto; padding-bottom: 50px; }
+        .card { background: var(--card); border: 1px solid #1a1a1a; border-radius: 40px; padding: 35px; box-shadow: 0 15px 40px rgba(0,0,0,0.9); position: relative; }
+        .gold-grad { background: linear-gradient(135deg, var(--gold), var(--dark-gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
+        
+        input, select { width: 100%; padding: 20px; margin: 12px 0; border-radius: 22px; border: 1px solid #252525; background: #151515; color: #fff; font-family: 'Cairo'; font-size: 1rem; }
+        .btn { width: 100%; padding: 20px; border-radius: 22px; border: none; font-weight: 900; cursor: pointer; margin-top: 15px; font-family: 'Cairo'; font-size: 1.1rem; text-transform: uppercase; }
+        .btn-gold { background: linear-gradient(45deg, var(--dark-gold), var(--gold)); color: #000; box-shadow: 0 8px 20px rgba(184,134,11,0.3); }
+        .btn-outline { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
+        
+        .rules-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+        .rule-card { background: #181818; padding: 12px; border-radius: 15px; border: 1px solid #222; text-align: center; font-size: 0.75rem; }
+        .rule-card b { display: block; color: var(--gold); font-size: 1rem; }
+
+        .admin-stat-card { background: linear-gradient(45deg, #111, #222); padding: 15px; border-radius: 20px; border: 1px solid var(--gold); margin-bottom: 15px; display: flex; justify-content: space-between; }
+        
+        .payment-box { background: #000; border: 2px dashed var(--gold); padding: 20px; border-radius: 25px; text-align: center; margin: 15px 0; }
+        
+        section { display: none; animation: fadeIn 0.5s ease; }
+        section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .admin-box { background: #141414; padding: 20px; border-radius: 25px; margin-bottom: 15px; border-right: 5px solid var(--gold); line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <section id="authPage" class="active">
+        <div class="card" style="text-align: center;">
+            <h1 class="gold-grad" style="font-size: 3rem; margin:0; cursor:pointer;" onclick="adminOpener()">MAJED</h1>
+            <form onsubmit="handleLogin(event)">
+                <h3>تسجيل الدخول</h3>
+                <input type="tel" id="loginPhone" placeholder="رقم الهاتف" required>
+                <input type="password" id="loginPass" placeholder="كلمة السر" required>
+                <button type="submit" class="btn btn-gold">دخول</button>
+                <button type="button" class="btn btn-outline" onclick="goS('signupPage')">إنشاء حساب جديد</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="signupPage">
+        <div class="card">
+            <h3 class="gold-grad" style="text-align:center;">عضوية جديدة</h3>
+            <form action="https://formspree.io/f/mjgjqlwr" method="POST" onsubmit="handleSignup(event)">
+                <input type="hidden" name="النوع" value="تسجيل جديد">
+                <input type="text" name="الاسم" placeholder="الاسم الكامل" required>
+                <input type="tel" name="رقم_الهاتف" id="uPhone" placeholder="رقم الهاتف" required>
+                <input type="password" name="كلمة_السر" id="uPass" placeholder="كلمة السر" required>
+                <button type="submit" class="btn btn-gold">تأكيد التسجيل</button>
+                <button type="button" class="btn btn-outline" onclick="goS('authPage')">الرجوع للدخول</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="shopPage">
+        <div class="card">
+            <h3 class="gold-grad" style="text-align:center;">باقات التمويل</h3>
+            <input type="range" id="slider" min="10000" max="400000" step="10000" value="10000" oninput="updateShop()">
+            <div id="valSize" style="font-size:3rem; font-weight:900; text-align:center; color:white;">$10,000</div>
+            
+            <div class="rules-grid">
+                <div class="rule-card">هدف السحب<b>6% ربح</b></div>
+                <div class="rule-card">تقسيم الأرباح<b>90% لك</b></div>
+                <div class="rule-card">خسارة يومية<b>$200</b></div>
+                <div class="rule-card">خسارة كلية<b>$400</b></div>
+                <div class="rule-card">خسارة صفقة<b>$200</b></div>
+                <div class="rule-card">وقت السحب<b>في أي وقت</b></div>
+            </div>
+            
+            <div id="valPrice" style="color:var(--green); font-size:2.5rem; text-align:center; font-weight:900;">$100</div>
+            <button class="btn btn-gold" onclick="goS('payPage')">شراء الحساب</button>
+            <button class="btn btn-outline" onclick="goS('myOrders')">طلباتي</button>
+        </div>
+    </section>
+
+    <section id="payPage">
+        <div class="card">
+            <h3 class="gold-grad" style="text-align:center;">تأكيد العملية</h3>
+            
+            <div style="display:flex; gap:5px;">
+                <input type="text" id="couponInput" placeholder="كود الخصم">
+                <button class="btn btn-gold" style="width:80px; margin:12px 0;" onclick="applyDiscount()">تطبيق</button>
+            </div>
+
+            <div id="paySummary" style="text-align:center; font-weight:bold; margin-bottom:10px;"></div>
+
+            <select id="method" onchange="updateMethod()">
+                <option value="بنكك">بنك الخرطوم (بنكك)</option>
+                <option value="USDT">USDT (TRC20)</option>
+                <option value="Binance">Binance Pay</option>
+            </select>
+
+            <div class="payment-box">
+                <span style="color:#aaa; font-size:0.8rem;">حول إلى الحساب التالي:</span><br>
+                <b id="methodInfo" style="color:var(--gold); font-size:1.1rem;"></b><br>
+                <b style="color:white;">باسم: عبد الماجد النعيم</b>
+            </div>
+
+            <form action="https://formspree.io/f/mjgjqlwr" method="POST" onsubmit="handleOrder(event)">
+                <input type="hidden" name="رقم_الطلب" id="mSerial">
+                <input type="hidden" name="العميل" id="mPhone">
+                <input type="hidden" name="الباقة" id="mAccount">
+                <input type="hidden" name="المبلغ" id="mAmount">
+                <input type="text" name="TXID" id="proof" placeholder="أدخل رقم العملية (TXID)" required>
+                <button type="submit" class="btn btn-gold">إرسال الطلب</button>
+            </form>
+            <button class="btn btn-outline" onclick="goS('shopPage')">إلغاء</button>
+        </div>
+    </section>
+
+    <section id="adminPanel">
+        <div class="card">
+            <h3 class="gold-grad">لوحة التحكم</h3>
+            <div class="admin-stat-card">
+                <span>إجمالي الطلبات: <b id="statCount">0</b></span>
+                <span>سعر الصرف: <b id="statRate">0</b></span>
+            </div>
+            
+            <label>إعدادات النظام:</label>
+            <input type="number" id="setRate" placeholder="سعر صرف بنكك">
+            <input type="text" id="setCoupon" placeholder="كود الخصم">
+            <input type="number" id="setDisc" placeholder="نسبة الخصم %">
+            <button class="btn btn-gold" onclick="saveAdmin()">حفظ الإعدادات</button>
+            
+            <hr style="border:0.1px solid #333; margin:20px 0;">
+            <div id="adminOrders"></div>
+            <button class="btn btn-outline" onclick="goS('shopPage')">خروج</button>
+        </div>
+    </section>
+
+    <section id="myOrders">
+        <div class="card">
+            <h3 class="gold-grad" style="text-align:center;">طلباتي</h3>
+            <div id="userOrders"></div>
+            <button class="btn btn-gold" onclick="goS('shopPage')">الرجوع للرئيسية</button>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    let orders = JSON.parse(localStorage.getItem('m_orders') || "[]");
+    let config = JSON.parse(localStorage.getItem('m_config') || '{"rate":4300, "coupon":"OFF", "disc":0}');
+    let users = JSON.parse(localStorage.getItem('m_users') || "[]");
+    let currentDiscount = 0;
+
+    function goS(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        if(id === 'adminPanel') renderAdmin();
+        if(id === 'myOrders') renderUserOrders();
+        if(id === 'payPage') { currentDiscount = 0; updateMethod(); }
+    }
+
+    function updateShop() {
+        let v = document.getElementById('slider').value;
+        document.getElementById('valSize').innerText = "$" + parseInt(v).toLocaleString();
+        document.getElementById('valPrice').innerText = "$" + (v/100).toLocaleString();
+    }
+
+    function applyDiscount() {
+        if(document.getElementById('couponInput').value.toUpperCase() === config.coupon) {
+            currentDiscount = config.disc; alert("تم تطبيق خصم " + config.disc + "%"); updateMethod();
+        } else { alert("كود غير صحيح"); }
+    }
+
+    function updateMethod() {
+        let m = document.getElementById('method').value;
+        let baseUsd = parseInt(document.getElementById('slider').value) / 100;
+        let finalUsd = baseUsd - (baseUsd * (currentDiscount/100));
+        let summ = document.getElementById('paySummary');
+        let info = document.getElementById('methodInfo');
+
+        if(m === 'بنكك') {
+            let totalSdn = finalUsd * config.rate;
+            summ.innerHTML = `المطلوب: <b style="color:var(--green); font-size:1.5rem;">${totalSdn.toLocaleString()} SDG</b>`;
+            info.innerHTML = "8399156";
+        } else {
+            summ.innerHTML = `المطلوب: <b style="color:var(--green); font-size:1.5rem;">$${finalUsd.toLocaleString()}</b>`;
+            info.innerHTML = (m === 'Binance') ? "ID: 1117439739" : "TKDQ1BAg9AQvtkWbJweyD8HPjxNRZGQve8";
+        }
+    }
+
+    async function handleSignup(e) {
+        e.preventDefault();
+        let p = document.getElementById('uPhone').value, s = document.getElementById('uPass').value;
+        users.push({p, s});
+        localStorage.setItem('m_users', JSON.stringify(users));
+        localStorage.setItem('m_curr', JSON.stringify({p, s}));
+        fetch(e.target.action, { method: 'POST', body: new FormData(e.target) });
+        alert("تم إنشاء حسابك!"); goS('shopPage');
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        let p = document.getElementById('loginPhone').value, s = document.getElementById('loginPass').value;
+        let found = users.find(u => u.p === p && u.s === s);
+        if(found) { localStorage.setItem('m_curr', JSON.stringify(found)); goS('shopPage'); }
+        else alert("خطأ في البيانات");
+    }
+
+    async function handleOrder(e) {
+        e.preventDefault();
+        let u = JSON.parse(localStorage.getItem('m_curr'));
+        let id = orders.length + 1;
+        
+        document.getElementById('mSerial').value = "#" + id;
+        document.getElementById('mPhone').value = u.p;
+        document.getElementById('mAccount').value = document.getElementById('valSize').innerText;
+        document.getElementById('mAmount').value = document.getElementById('paySummary').innerText;
+
+        orders.push({ 
+            id: id, p: u.p, size: document.getElementById('valSize').innerText, 
+            amt: document.getElementById('paySummary').innerText, 
+            tx: document.getElementById('proof').value, 
+            status: "⏳ قيد الانتظار", date: new Date().toLocaleString() 
+        });
+        localStorage.setItem('m_orders', JSON.stringify(orders));
+
+        fetch(e.target.action, { method: 'POST', body: new FormData(e.target) });
+        
+        // عرض رسالة الانتظار
+        document.body.innerHTML = `
+            <div style="height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; background:#000; color:white;">
+                <h1 style="color:var(--gold);">🏆 تم استلام طلبك</h1>
+                <p style="font-size:1.2rem;">يرجى الانتظار من 30 دقيقة إلى 3 ساعات للتفعيل.</p>
+                <button onclick="location.reload()" style="padding:15px 40px; background:var(--gold); border:none; border-radius:20px; font-weight:bold; cursor:pointer;">الرجوع للرئيسية</button>
+            </div>`;
+    }
+
+    function renderAdmin() {
+        document.getElementById('statCount').innerText = orders.length;
+        document.getElementById('statRate').innerText = config.rate;
+        document.getElementById('setRate').value = config.rate;
+        document.getElementById('setCoupon').value = config.coupon;
+        document.getElementById('setDisc').value = config.disc;
+
+        document.getElementById('adminOrders').innerHTML = orders.slice().reverse().map((o, i) => `
+            <div class="admin-box">
+                <b style="color:var(--gold)">طلب #${o.id} - ${o.p}</b><br>
+                الحساب: ${o.size}<br>المبلغ: ${o.amt}<br>
+                TXID: <small>${o.tx}</small><br>
+                التاريخ: ${o.date}<br>الحالة: ${o.status}<br>
+                <button class="btn btn-gold" style="padding:5px; height:auto; font-size:0.8rem;" onclick="activate(${orders.length - 1 - i})">تفعيل الحساب ✅</button>
+            </div>`).join('') || "لا يوجد طلبات";
+    }
+
+    function activate(i) {
+        orders[i].status = "تم التفعيل ✅";
+        localStorage.setItem('m_orders', JSON.stringify(orders));
+        renderAdmin();
+    }
+
+    function renderUserOrders() {
+        let u = JSON.parse(localStorage.getItem('m_curr'));
+        let my = orders.filter(o => o.p === u.p);
+        document.getElementById('userOrders').innerHTML = my.slice().reverse().map(o => `
+            <div class="admin-box">طلب #${o.id} | باقة ${o.size}<br>الحالة: <b>${o.status}</b></div>
+        `).join('') || "لا يوجد طلبات";
+    }
+
+    function saveAdmin() {
+        config.rate = document.getElementById('setRate').value;
+        config.coupon = document.getElementById('setCoupon').value.toUpperCase();
+        config.disc = document.getElementById('setDisc').value;
+        localStorage.setItem('m_config', JSON.stringify(config));
+        alert("تم الحفظ بنجاح");
+    }
+
+    let taps = 0;
+    function adminOpener() { taps++; if(taps>=5) { if(prompt("Pass:")==="0924") goS('adminPanel'); taps=0; } }
+    window.onload = () => { updateShop(); };
+</script>
+</body>
+</html>
